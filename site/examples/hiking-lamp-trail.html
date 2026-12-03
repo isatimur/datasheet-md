@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summit Lantern 400 · CW-LT400-OL datasheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&amp;family=Bitter:wght@400;500;700&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9d9d4;min-height:100vh;padding:32px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.doc{display:block;margin:0 auto;width:max-content;max-width:100%}
+.shell{display:none}
+.paged .src{display:none}
+.src{width:var(--w);max-width:100%;background:#fff;padding:12mm 14mm;margin:0 auto}
+.pages{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 8.6pt);line-height:1.38;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.run-head,.run-foot{flex:none}
+.sheet-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.blk{display:block}
+.blk+.blk{margin-top:calc(var(--k) * 4.8mm)}
+.sec-h{display:flex;align-items:baseline;gap:.6em;break-after:avoid}
+.cont .sec-h .sec-t::after{content:" (" attr(data-cont) ")";font-weight:400;opacity:.65}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{text-align:start;vertical-align:baseline;overflow-wrap:anywhere}
+.tbl .num.wrap{white-space:normal}
+.tbl .num,.tbl .c-n,.tbl .c-u,.tbl .h-n,.tbl .h-u{text-align:center}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.specs .h-p{width:29%}.specs .h-n{width:8.5%}.specs .h-u{width:9%}.specs .h-c{width:auto}
+.order .h-pn{width:30%}.order .h-d{width:44%}.revs .h-r{width:11%}.revs .h-dt{width:17%}
+.features{list-style:none}
+.features li{position:relative;padding-inline-start:1.5em;break-inside:avoid}
+.dims-fig{display:block}
+.dim-svg{direction:ltr;display:block;width:100%;height:auto;max-height:calc(var(--k) * 92mm);margin:0 auto}
+.d-body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}
+.d-hid{fill:none;stroke:var(--muted);stroke-width:.9}
+.d-ctr{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:14 3 2 3}
+.d-proj{fill:none;stroke:var(--muted);stroke-width:.7;stroke-dasharray:3 4}
+.d-line,.d-ext{fill:none;stroke:var(--accent);stroke-width:1.1}
+.d-ext{stroke-width:.8}
+.d-arrow{fill:var(--accent)}
+.d-txt{fill:var(--ink);font:600 13.5px var(--mono);paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round;letter-spacing:0}
+.d-view{fill:var(--muted);font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hero-meta dt:empty{display:none}
+.hero-meta,.dim-list{list-style:none}
+.hero-meta dd,.dim-list dd{margin:0}
+.dim-list{display:flex;flex-wrap:wrap}
+.dim-list>div{min-width:0}
+.num,.mono{unicode-bidi:isolate}
+[dir=rtl] .doc *,[dir=rtl].doc *{letter-spacing:0!important;text-transform:none!important}
+.pv-set{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-clip{position:relative;overflow:hidden;width:calc(var(--w) * .56);height:calc(var(--h) * .56);box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 36px rgba(0,0,0,.18)}
+.pv-clip .pages{position:absolute;inset:0 auto auto 0;width:var(--w);transform:scale(.56);transform-origin:0 0}
+.pv-clip .sheet{box-shadow:none}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  body{background:none;padding:0;min-height:0}
+  .doc{width:auto}
+  .pages{display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-trail{--ink:#1b2418;--paper:#e8e5d4;--accent:#ec5f12;--muted:#5b6350;--fill:#d9dcbf;--line:#233420;
+  --sans:"Bitter",Georgia,"Noto Serif",serif;--mono:"Roboto Mono",ui-monospace,Menlo,monospace}
+.theme-trail .sheet{background:#e8e5d4;color:#1b2418;font-family:var(--sans)}
+.theme-trail .run-head{display:flex;align-items:center;gap:calc(var(--k)*5mm);background:#233420;color:#f1efe0;padding:calc(var(--k)*5mm) calc(var(--k)*14mm) calc(var(--k)*4.4mm);font-size:.88em;border-inline-start:calc(var(--k)*4mm) solid #ec5f12}
+.theme-trail .rh-co{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:1.12em;letter-spacing:.2em;text-transform:uppercase;color:#ec5f12}
+.theme-trail .rh-prod{flex:1;text-align:center;font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.theme-trail .rh-pn{font-size:.9em;border:calc(var(--k)*0.4mm) dashed #f1efe0;padding:.1em .6em}
+.theme-trail .rh-rev{font-family:var(--mono);font-size:.88em;white-space:nowrap;opacity:.85}
+.theme-trail .sheet-body{padding:calc(var(--k)*7mm) calc(var(--k)*14mm) calc(var(--k)*3mm)}
+.theme-trail .hero{position:relative;padding:calc(var(--k)*1mm) 0 calc(var(--k)*1mm);background-image:repeating-radial-gradient(circle at 92% 18%,transparent 0,transparent calc(var(--k)*5mm),rgba(35,52,32,.10) calc(var(--k)*5mm),rgba(35,52,32,.10) calc(var(--k)*5.4mm))}
+.theme-trail .hero-co{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:1.15em;letter-spacing:.24em;text-transform:uppercase;color:#ec5f12}
+.theme-trail .hero-cat{font-family:var(--mono);font-size:.82em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.15em}
+.theme-trail .hero-title{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:900;font-size:5em;line-height:.88;letter-spacing:-.005em;text-transform:uppercase;color:#233420;margin:.12em 0 .1em}
+.theme-trail .hero-sub{font-size:1.2em;font-weight:500;line-height:1.35;max-width:88%;padding-top:.5em;border-top:calc(var(--k)*1.1mm) solid #ec5f12;display:inline-block}
+.theme-trail .hero-meta{display:flex;flex-wrap:wrap;gap:calc(var(--k)*3mm);margin-top:calc(var(--k)*6mm)}
+.theme-trail .hero-meta>div{flex:1 1 0;border:calc(var(--k)*0.5mm) dashed #233420;padding:.5em .8em .55em;background:rgba(255,255,255,.35);outline:calc(var(--k)*0.5mm) solid rgba(35,52,32,0);outline-offset:calc(var(--k)*0.6mm)}
+.theme-trail .hero-meta dt{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:.9em;letter-spacing:.18em;text-transform:uppercase;color:#566437}
+.theme-trail .hero-meta dd{font-family:var(--mono);font-weight:500;font-size:1em}
+.theme-trail .m-status{flex:0 0 auto!important;background:#ec5f12!important;border-color:#ec5f12!important;transform:rotate(-2deg);display:flex;align-items:center}
+.theme-trail .m-status dd{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:900;font-size:1.15em;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.theme-trail .sec-h{display:inline-flex;align-items:center;gap:.5em;background:#233420;color:#f1efe0;font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:1.5em;letter-spacing:.14em;text-transform:uppercase;line-height:1;padding:.26em 1.1em .22em .55em;clip-path:polygon(0 0,100% 0,calc(100% - .5em) 100%,0 100%);margin-bottom:.8em;min-width:38%}
+.theme-trail .sec-n{color:#ec5f12;font-size:.8em}
+.theme-trail .desc{font-size:1.08em;line-height:1.5}
+.theme-trail .features{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--k)*7mm);row-gap:.5em}
+.theme-trail .features li::before{content:"";position:absolute;inset-inline-start:.05em;top:.42em;width:0;height:0;border-inline:.42em solid transparent;border-bottom:.72em solid #ec5f12}
+.theme-trail .tbl{border:calc(var(--k)*0.6mm) solid #233420;background:rgba(255,255,255,.4)}
+.theme-trail .tbl th,.theme-trail .tbl td{padding:.34em .6em;border-bottom:calc(var(--k)*0.22mm) dashed rgba(35,52,32,.55);line-height:1.3}
+.theme-trail .tbl thead th{background:#233420;color:#f1efe0;font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:1em;letter-spacing:.16em;text-transform:uppercase;border-bottom:0;padding:.38em .6em}
+.theme-trail .tbl .grp th{background:#cfd3b0;color:#233420;font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:1.04em;letter-spacing:.16em;text-transform:uppercase;border-bottom:calc(var(--k)*0.45mm) solid #233420;padding:.3em .6em}
+.theme-trail .specs .c-p{font-weight:700}
+.theme-trail .specs .num,.theme-trail .mono{font-family:var(--mono);font-size:.88em;font-weight:500}
+.theme-trail .specs .c-u{font-family:var(--mono);font-size:.84em;color:#566437}
+.theme-trail .specs .c-c{color:var(--muted);font-size:.9em;font-style:italic}
+.theme-trail .order .c-pn,.theme-trail .revs .c-r{font-weight:700;color:#233420}
+.theme-trail .dims-fig{border:calc(var(--k)*0.5mm) dashed #233420;background:rgba(255,255,255,.45);padding:calc(var(--k)*3mm) calc(var(--k)*4mm) calc(var(--k)*2mm)}
+.theme-trail .dim-list{margin-top:calc(var(--k)*1mm);gap:calc(var(--k)*2mm)}
+.theme-trail .dim-list>div{flex:1 1 0;background:#233420;color:#f1efe0;padding:.4em .9em .45em}
+.theme-trail .dim-list dt{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;font-size:.9em;letter-spacing:.18em;text-transform:uppercase;color:#ec5f12}
+.theme-trail .dim-list dd{font-family:var(--mono);font-weight:500}
+.theme-trail .dim-note{margin-top:.6em;font-size:.9em;color:var(--muted);font-style:italic}
+.theme-trail .notice{font-size:.84em;line-height:1.45;padding:.7em .9em;border:calc(var(--k)*0.5mm) dashed #233420}
+.theme-trail .run-foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--k)*5mm);background:#233420;color:#d8d8c4;padding:calc(var(--k)*3.4mm) calc(var(--k)*14mm) calc(var(--k)*4.4mm);font-size:.8em;border-inline-start:calc(var(--k)*4mm) solid #ec5f12}
+.theme-trail .rf-doc{color:#f1efe0;font-weight:500}
+.theme-trail .rf-co{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ec5f12}
+.theme-trail .rf-page{font-family:"Big Shoulders Display","Arial Narrow",Impact,"Noto Sans Arabic","Noto Sans JP",sans-serif;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.theme-trail .rf-page b{font-family:var(--mono);color:#ec5f12;font-weight:500}
+
+</style>
+</head>
+<body>
+<div class="doc theme-trail" style="--w:210mm;--h:297mm;--k:1.0000">
+<div class="shell"><section class="sheet">
+<div class="run-head"><span class="rh-co" dir="auto">Cairnwood Outdoors</span><span class="rh-prod" dir="auto">Summit Lantern 400</span><span class="rh-pn mono" dir="auto">CW-LT400-OL</span><span class="rh-rev"><span dir="auto">Rev. A</span> <span class="mono" dir="auto">2026-04-03</span></span></div>
+<div class="sheet-body"></div>
+<div class="run-foot"><span class="rf-doc mono" dir="auto">CW-SPEC-0400</span><span class="rf-co" dir="auto">Cairnwood Outdoors</span><span class="rf-page">Page <b class="pg-x">1</b> of <b class="pg-y">1</b></span></div>
+</section></div>
+<main class="src"><header class="blk hero">
+<p class="hero-co" dir="auto">Cairnwood Outdoors</p>
+<p class="hero-cat" dir="auto">Camp lighting</p>
+<h1 class="hero-title" dir="auto">Summit Lantern 400</h1>
+<p class="hero-sub" dir="auto">A rechargeable 400 lumen lantern that hangs from a tent loop and survives a drop onto rock.</p>
+<dl class="hero-meta"><div class="m-pn"><dt>Part number</dt><dd dir="auto">CW-LT400-OL</dd></div><div class="m-rev"><dt>Rev.</dt><dd dir="auto">A</dd></div><div class="m-date"><dt>Date</dt><dd dir="auto">2026-04-03</dd></div><div class="m-doc"><dt>Doc.</dt><dd dir="auto">CW-SPEC-0400</dd></div><div class="m-status"><dt></dt><dd dir="auto">Field tested</dd></div></dl>
+</header>
+<section class="blk sec sec-desc"><h2 class="sec-h"><span class="sec-n">1</span><span class="sec-t" data-cont="continued">Description</span></h2><p class="desc" dir="auto">Summit Lantern 400 lights a tent, a trail camp or a mountain hut. Four brightness levels give you a choice between 400 lumens for cooking and 3 lumens for reading in a sleeping bag. The body is sealed against rain and dust. A USB-C port charges the cell in under four hours.</p></section>
+<section class="blk sec sec-features"><h2 class="sec-h"><span class="sec-n">2</span><span class="sec-t" data-cont="continued">Features</span></h2><ul class="features" data-rows><li dir="auto">400 lumens on high, 3 lumens on moon mode</li><li dir="auto">Up to 85 hours of light on low</li><li dir="auto">Rechargeable 18650 cell with USB-C charging</li><li dir="auto">IPX7: it works after a swim in one metre of water</li><li dir="auto">Survives a 2 metre drop onto rock</li><li dir="auto">Folding hook, magnet base and cord loop</li><li dir="auto">Red night light that keeps your night vision</li><li dir="auto">Lock mode stops it from switching on in a pack</li></ul></section>
+<section class="blk sec sec-specs"><h2 class="sec-h"><span class="sec-n">3</span><span class="sec-t" data-cont="continued">Key specifications</span></h2><table class="tbl specs"><thead><tr><th class="h-p" scope="col">Parameter</th><th class="h-n" scope="col">Min</th><th class="h-n" scope="col">Typ</th><th class="h-n" scope="col">Max</th><th class="h-u" scope="col">Unit</th><th class="h-c" scope="col">Conditions</th></tr></thead><tbody data-rows><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Light output</th></tr><tr><th scope="row" class="c-p" dir="auto">High</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">400</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">lm</td><td class="c-c" dir="auto">ANSI FL1, after 30 s</td></tr><tr><th scope="row" class="c-p" dir="auto">Medium</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">150</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">lm</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Low</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">30</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">lm</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Moon mode</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">3</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">lm</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Beam distance</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">62</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">m</td><td class="c-c" dir="auto">High, to 0.25 lux</td></tr><tr><th scope="row" class="c-p" dir="auto">Colour temperature</th><td class="num c-n" dir="ltr">2700</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">3200</td><td class="c-u" dir="ltr">K</td><td class="c-c" dir="auto">Warm white</td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Run time</th></tr><tr><th scope="row" class="c-p" dir="auto">High</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">4.5</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto">Full cell, 20 °C</td></tr><tr><th scope="row" class="c-p" dir="auto">Medium</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">14</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Low</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">85</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Moon mode</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">300</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto"></td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Battery and charging</th></tr><tr><th scope="row" class="c-p" dir="auto">Cell capacity</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">2600</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">mAh</td><td class="c-c" dir="auto">18650 Li-ion, 3.6 V</td></tr><tr><th scope="row" class="c-p" dir="auto">Charge input</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">5</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">V</td><td class="c-c" dir="auto">USB-C</td></tr><tr><th scope="row" class="c-p" dir="auto">Charge current</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">1.5</td><td class="num c-n" dir="ltr">1.8</td><td class="c-u" dir="ltr">A</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Full charge time</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">3.5</td><td class="num c-n" dir="ltr">4</td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto"></td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Toughness</th></tr><tr><th scope="row" class="c-p" dir="auto">Water protection</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">IPX7</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr"></td><td class="c-c" dir="auto">30 min at 1 m</td></tr><tr><th scope="row" class="c-p" dir="auto">Impact resistance</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">2</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">m</td><td class="c-c" dir="auto">Onto rock</td></tr><tr><th scope="row" class="c-p" dir="auto">Operating temperature</th><td class="num c-n" dir="ltr">−20</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">45</td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Storage temperature</th><td class="num c-n" dir="ltr">−30</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">60</td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto"></td></tr></tbody></table></section>
+<section class="blk sec sec-dims"><h2 class="sec-h"><span class="sec-n">4</span><span class="sec-t" data-cont="continued">Dimensions</span></h2><figure class="dims-fig"><svg class="dim-svg" viewBox="0 0 720 400" role="img" aria-label="Ø 46 × 118 mm" xmlns="http://www.w3.org/2000/svg"><title>Ø 46 × 118 mm</title><path class="d-proj" d="M293.4 107.6V143.6M368 107.6V143.6M371 146.6H407M371 338H407"/><rect class="d-body" x="293.4" y="146.6" width="74.6" height="191.4" rx="4.9"/><rect class="d-hid" x="298.4" y="151.6" width="64.6" height="181.4" rx="0"/><path class="d-ctr" d="M330.7 139.6V345M286.4 242.3H375"/><rect class="d-body" x="410" y="146.6" width="74.6" height="191.4" rx="4.9"/><rect class="d-hid" x="415" y="151.6" width="64.6" height="181.4" rx="0"/><path class="d-ctr" d="M447.3 139.6V345M403 242.3H491.6"/><circle class="d-body" cx="330.7" cy="67.3" r="37.3"/><circle class="d-hid" cx="330.7" cy="67.3" r="32.3"/><path class="d-ctr" d="M330.7 23V111.6M286.4 67.3H375"/><g class="d-dim"><path class="d-ext" d="M293.4 342V374M368 342V374"/><path class="d-line" d="M293.4 368H368"/><path class="d-arrow" d="M293.4 368L302.4 364.6L302.4 371.4Z"/><path class="d-arrow" d="M368 368L359 364.6L359 371.4Z"/><text class="d-txt" x="330.7" y="361" text-anchor="middle">Ø 46 mm</text></g><g class="d-dim"><path class="d-ext" d="M289.4 146.6H257.4M289.4 338H257.4"/><path class="d-line" d="M263.4 146.6V338"/><path class="d-arrow" d="M263.4 146.6L260 155.6L266.8 155.6Z"/><path class="d-arrow" d="M263.4 338L260 329L266.8 329Z"/><text class="d-txt" transform="translate(255.4 242.3) rotate(-90)" text-anchor="middle">118 mm</text></g><text class="d-view" x="293.4" y="137.6">Front</text><text class="d-view" x="410" y="137.6">Side</text><text class="d-view" x="293.4" y="21">Top</text></svg><dl class="dim-list"><div><dt>Diameter</dt><dd class="mono" dir="ltr">46 mm</dd></div><div><dt>Height</dt><dd class="mono" dir="ltr">118 mm</dd></div><div><dt>Weight</dt><dd class="mono" dir="auto">118 g</dd></div></dl><p class="dim-note" dir="auto">Weight includes the cell. Hook folded flat.</p></figure></section>
+<section class="blk sec sec-order"><h2 class="sec-h"><span class="sec-n">5</span><span class="sec-t" data-cont="continued">Ordering information</span></h2><table class="tbl order"><thead><tr><th class="h-pn" scope="col">Part number</th><th class="h-d" scope="col">Description</th><th class="h-nt" scope="col">Notes</th></tr></thead><tbody data-rows><tr><td class="c-pn mono" dir="ltr">CW-LT400-OL</td><td class="c-d" dir="auto">Summit Lantern 400, olive</td><td class="c-nt" dir="auto">USB-C cable in box</td></tr><tr><td class="c-pn mono" dir="ltr">CW-LT400-OR</td><td class="c-d" dir="auto">Summit Lantern 400, signal orange</td><td class="c-nt" dir="auto">USB-C cable in box</td></tr><tr><td class="c-pn mono" dir="ltr">CW-CELL-2600</td><td class="c-d" dir="auto">Spare 18650 cell, 2600 mAh</td><td class="c-nt" dir="auto">Protected</td></tr></tbody></table></section>
+<section class="blk sec sec-revs"><h2 class="sec-h"><span class="sec-n">6</span><span class="sec-t" data-cont="continued">Revision history</span></h2><table class="tbl revs"><thead><tr><th class="h-r" scope="col">Rev.</th><th class="h-dt" scope="col">Date</th><th class="h-ch" scope="col">Changes</th></tr></thead><tbody data-rows><tr><td class="c-r mono" dir="auto">A</td><td class="c-dt mono" dir="ltr">2026-04-03</td><td class="c-ch" dir="auto">First release.</td></tr></tbody></table></section>
+<aside class="blk notice" dir="auto">Sample datasheet for a fictional product from a fictional company. All values are sample values.</aside></main>
+<div class="pages"></div>
+</div>
+<script>(function(){
+document.documentElement.classList.add('paged');
+function build(doc){
+  var src=doc.querySelector('.src'),shell=doc.querySelector('.shell'),out=doc.querySelector('.pages');
+  var blocks=[].slice.call(src.children).map(function(n){return n.cloneNode(true)});
+  out.textContent='';
+  var pages=[],body,overflow=false;
+  function over(){return body.scrollHeight>body.clientHeight+1}
+  function fresh(){var p=shell.firstElementChild.cloneNode(true);out.appendChild(p);pages.push(p);body=p.querySelector('.sheet-body')}
+  function place(blk){
+    body.appendChild(blk);
+    if(!over())return;
+    var only=body.children.length===1;
+    var host=blk.querySelector('[data-rows]');
+    var rows=host?[].slice.call(host.children):[];
+    if(host&&rows.length>1){
+      var rest=blk.cloneNode(true);var rh=rest.querySelector('[data-rows]');rh.textContent='';
+      var k=rows.length;
+      while(k>0){host.removeChild(rows[k-1]);k--;if(!over())break}
+      while(k>0&&rows[k-1].classList.contains('grp')){host.removeChild(rows[k-1]);k--}
+      if(k>=(only?1:2)){
+        for(var i=k;i<rows.length;i++)rh.appendChild(rows[i]);
+        rest.classList.add('cont');
+        fresh();place(rest);return;
+      }
+      rows.forEach(function(r){host.appendChild(r)});
+    }
+    if(!only){body.removeChild(blk);fresh();place(blk);return}
+    overflow=true;
+  }
+  fresh();
+  blocks.forEach(place);
+  var total=pages.length;
+  pages.forEach(function(p,i){
+    p.querySelector('.pg-x').textContent=String(i+1);
+    p.querySelector('.pg-y').textContent=String(total);
+  });
+  doc.setAttribute('data-pages',String(total));
+  return overflow;
+}
+function fit(){
+  var bad=false;
+  document.querySelectorAll('.doc').forEach(function(d){if(build(d))bad=true});
+  document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');
+}
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+addEventListener('load',fit);addEventListener('beforeprint',fit);
+})();</script>
+</body>
+</html>

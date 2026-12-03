@@ -1,0 +1,70 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/datasheet-md/main/schema/datasheet-md.schema.json",
+  "company": "Aldermere Coffee Machines",
+  "category": "Home espresso",
+  "product": "Atlas 64 Burr Grinder",
+  "subtitle": "A quiet 64 mm flat-burr grinder with 40 steps, a timed dose and low retention.",
+  "partNumber": "ACM-G64-EU",
+  "revision": "D",
+  "date": "2026-01-22",
+  "docNumber": "ACM-DS-G64",
+  "status": "Current model",
+  "description": "The Atlas 64 grinds for espresso and for filter coffee. Flat steel burrs give an even particle size, and a direct-drive motor keeps noise low. Set the dose in grams and the grinder stops by itself. A short grind path leaves less than half a gram of coffee behind.",
+  "features": [
+    "64 mm hardened steel flat burrs",
+    "40 grind steps, from fine espresso to coarse filter",
+    "Timed dose from 6 g to 30 g in 0.5 g steps",
+    "Retention under 0.5 g",
+    "Direct-drive motor, 62 dBA at one metre",
+    "Magnetic portafilter holder and cup rest",
+    "Burrs change in two minutes with one tool",
+    "Auto power-off after 20 minutes"
+  ],
+  "specs": [
+    { "group": "Grinding" },
+    { "parameter": "Burr diameter", "typ": 64, "unit": "mm", "conditions": "Flat, hardened steel" },
+    { "parameter": "Grind settings", "typ": 40, "unit": "steps" },
+    { "parameter": "Grind rate", "typ": 1.6, "max": 2, "unit": "g/s", "conditions": "Espresso setting, medium roast" },
+    { "parameter": "Dose range", "min": 6, "max": 30, "unit": "g", "conditions": "0.5 g steps" },
+    { "parameter": "Retention", "typ": 0.4, "max": 0.5, "unit": "g", "conditions": "After a 18 g dose" },
+    { "parameter": "Hopper capacity", "typ": 250, "unit": "g", "conditions": "Whole beans" },
+    { "group": "Motor and power" },
+    { "parameter": "Mains voltage", "min": 220, "max": 240, "unit": "V", "conditions": "50 Hz or 60 Hz" },
+    { "parameter": "Motor power", "typ": 250, "unit": "W", "conditions": "Rated" },
+    { "parameter": "Burr speed", "typ": 1400, "unit": "rpm", "conditions": "No load" },
+    { "parameter": "Standby power", "typ": 0.4, "max": 0.5, "unit": "W" },
+    { "group": "Noise" },
+    { "parameter": "Sound level", "typ": 62, "max": 66, "unit": "dBA", "conditions": "1 m distance, 18 g dose" },
+    { "parameter": "Motor start time", "typ": 0.3, "unit": "s" },
+    { "group": "Environment and safety" },
+    { "parameter": "Operating temperature", "min": 5, "max": 35, "unit": "°C" },
+    { "parameter": "Operating humidity", "max": 80, "unit": "%RH", "conditions": "No condensation" },
+    { "parameter": "Duty cycle", "typ": "3 min on, 10 min off", "unit": "", "conditions": "At full load" },
+    { "parameter": "Cord length", "typ": 1.2, "unit": "m" }
+  ],
+  "dimensions": {
+    "width": 130,
+    "height": 340,
+    "depth": 190,
+    "unit": "mm",
+    "radius": 8,
+    "weight": "3.4 kg",
+    "note": "Height includes the full hopper. Allow 60 mm above it to lift the lid."
+  },
+  "ordering": [
+    { "partNumber": "ACM-G64-EU", "description": "Atlas 64, EU plug, matte white", "notes": "220 V to 240 V" },
+    { "partNumber": "ACM-G64-UK", "description": "Atlas 64, UK plug, matte white", "notes": "220 V to 240 V" },
+    { "partNumber": "ACM-G64-EU-GR", "description": "Atlas 64, EU plug, graphite", "notes": "220 V to 240 V" },
+    { "partNumber": "ACM-B64-ST", "description": "Spare steel burr set, 64 mm", "notes": "One pair" }
+  ],
+  "revisions": [
+    { "revision": "D", "date": "2026-01-22", "changes": "Retention limit lowered to 0.5 g. Added the graphite colour." },
+    { "revision": "C", "date": "2025-08-04", "changes": "Quieter motor mount. Sound level changed to 62 dBA." },
+    { "revision": "B", "date": "2025-03-17", "changes": "Dose steps changed from 1 g to 0.5 g." },
+    { "revision": "A", "date": "2024-10-01", "changes": "First release." }
+  ],
+  "notice": "Sample datasheet for a fictional product from a fictional company. All values are sample values.",
+  "theme": "clinic",
+  "paper": "a4",
+  "lang": "en"
+}

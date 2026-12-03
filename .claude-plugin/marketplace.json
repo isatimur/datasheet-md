@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "datasheet-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn a short JSON file into a product datasheet engineers actually read. Install via /plugin marketplace add isatimur/datasheet-md or npx skills add isatimur/datasheet-md.",
+  "plugins": [
+    {
+      "name": "datasheet-md",
+      "source": "./",
+      "description": "datasheet-md skill: product facts → JSON → validate → theme previews → one print-ready, multi-page datasheet.",
+      "homepage": "https://isatimur.github.io/datasheet-md/",
+      "license": "MIT",
+      "keywords": ["datasheet", "spec-sheet", "engineering", "pdf", "agent-skill"]
+    }
+  ]
+}

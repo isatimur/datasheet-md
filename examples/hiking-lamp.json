@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/datasheet-md/main/schema/datasheet-md.schema.json",
+  "company": "Cairnwood Outdoors",
+  "category": "Camp lighting",
+  "product": "Summit Lantern 400",
+  "subtitle": "A rechargeable 400 lumen lantern that hangs from a tent loop and survives a drop onto rock.",
+  "partNumber": "CW-LT400-OL",
+  "revision": "A",
+  "date": "2026-04-03",
+  "docNumber": "CW-SPEC-0400",
+  "status": "Field tested",
+  "description": "Summit Lantern 400 lights a tent, a trail camp or a mountain hut. Four brightness levels give you a choice between 400 lumens for cooking and 3 lumens for reading in a sleeping bag. The body is sealed against rain and dust. A USB-C port charges the cell in under four hours.",
+  "features": [
+    "400 lumens on high, 3 lumens on moon mode",
+    "Up to 85 hours of light on low",
+    "Rechargeable 18650 cell with USB-C charging",
+    "IPX7: it works after a swim in one metre of water",
+    "Survives a 2 metre drop onto rock",
+    "Folding hook, magnet base and cord loop",
+    "Red night light that keeps your night vision",
+    "Lock mode stops it from switching on in a pack"
+  ],
+  "specs": [
+    { "group": "Light output" },
+    { "parameter": "High", "typ": 400, "unit": "lm", "conditions": "ANSI FL1, after 30 s" },
+    { "parameter": "Medium", "typ": 150, "unit": "lm" },
+    { "parameter": "Low", "typ": 30, "unit": "lm" },
+    { "parameter": "Moon mode", "typ": 3, "unit": "lm" },
+    { "parameter": "Beam distance", "typ": 62, "unit": "m", "conditions": "High, to 0.25 lux" },
+    { "parameter": "Colour temperature", "min": 2700, "max": 3200, "unit": "K", "conditions": "Warm white" },
+    { "group": "Run time" },
+    { "parameter": "High", "typ": 4.5, "unit": "h", "conditions": "Full cell, 20 °C" },
+    { "parameter": "Medium", "typ": 14, "unit": "h" },
+    { "parameter": "Low", "typ": 85, "unit": "h" },
+    { "parameter": "Moon mode", "typ": 300, "unit": "h" },
+    { "group": "Battery and charging" },
+    { "parameter": "Cell capacity", "typ": 2600, "unit": "mAh", "conditions": "18650 Li-ion, 3.6 V" },
+    { "parameter": "Charge input", "typ": 5, "unit": "V", "conditions": "USB-C" },
+    { "parameter": "Charge current", "typ": 1.5, "max": 1.8, "unit": "A" },
+    { "parameter": "Full charge time", "typ": 3.5, "max": 4, "unit": "h" },
+    { "group": "Toughness" },
+    { "parameter": "Water protection", "typ": "IPX7", "unit": "", "conditions": "30 min at 1 m" },
+    { "parameter": "Impact resistance", "typ": 2, "unit": "m", "conditions": "Onto rock" },
+    { "parameter": "Operating temperature", "min": -20, "max": 45, "unit": "°C" },
+    { "parameter": "Storage temperature", "min": -30, "max": 60, "unit": "°C" }
+  ],
+  "dimensions": {
+    "shape": "cylinder",
+    "width": 46,
+    "height": 118,
+    "unit": "mm",
+    "radius": 3,
+    "weight": "118 g",
+    "note": "Weight includes the cell. Hook folded flat."
+  },
+  "ordering": [
+    { "partNumber": "CW-LT400-OL", "description": "Summit Lantern 400, olive", "notes": "USB-C cable in box" },
+    { "partNumber": "CW-LT400-OR", "description": "Summit Lantern 400, signal orange", "notes": "USB-C cable in box" },
+    { "partNumber": "CW-CELL-2600", "description": "Spare 18650 cell, 2600 mAh", "notes": "Protected" }
+  ],
+  "revisions": [
+    { "revision": "A", "date": "2026-04-03", "changes": "First release." }
+  ],
+  "notice": "Sample datasheet for a fictional product from a fictional company. All values are sample values.",
+  "theme": "trail",
+  "paper": "a4",
+  "lang": "en"
+}

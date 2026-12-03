@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrickCharge 20K · BCE-PB20K-PD100 datasheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--page-w:210mm;--page-h:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9d9d4;min-height:100vh;padding:32px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.doc{display:block;margin:0 auto;width:max-content;max-width:100%}
+.shell{display:none}
+.paged .src{display:none}
+.src{width:var(--w);max-width:100%;background:#fff;padding:12mm 14mm;margin:0 auto}
+.pages{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;
+  font-size:calc(var(--k) * 8.6pt);line-height:1.38;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.run-head,.run-foot{flex:none}
+.sheet-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.blk{display:block}
+.blk+.blk{margin-top:calc(var(--k) * 4.8mm)}
+.sec-h{display:flex;align-items:baseline;gap:.6em;break-after:avoid}
+.cont .sec-h .sec-t::after{content:" (" attr(data-cont) ")";font-weight:400;opacity:.65}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th,.tbl td{text-align:start;vertical-align:baseline;overflow-wrap:anywhere}
+.tbl .num.wrap{white-space:normal}
+.tbl .num,.tbl .c-n,.tbl .c-u,.tbl .h-n,.tbl .h-u{text-align:center}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.specs .h-p{width:29%}.specs .h-n{width:8.5%}.specs .h-u{width:9%}.specs .h-c{width:auto}
+.order .h-pn{width:30%}.order .h-d{width:44%}.revs .h-r{width:11%}.revs .h-dt{width:17%}
+.features{list-style:none}
+.features li{position:relative;padding-inline-start:1.5em;break-inside:avoid}
+.dims-fig{display:block}
+.dim-svg{direction:ltr;display:block;width:100%;height:auto;max-height:calc(var(--k) * 92mm);margin:0 auto}
+.d-body{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}
+.d-hid{fill:none;stroke:var(--muted);stroke-width:.9}
+.d-ctr{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:14 3 2 3}
+.d-proj{fill:none;stroke:var(--muted);stroke-width:.7;stroke-dasharray:3 4}
+.d-line,.d-ext{fill:none;stroke:var(--accent);stroke-width:1.1}
+.d-ext{stroke-width:.8}
+.d-arrow{fill:var(--accent)}
+.d-txt{fill:var(--ink);font:600 13.5px var(--mono);paint-order:stroke;stroke:var(--paper);stroke-width:6px;stroke-linejoin:round;letter-spacing:0}
+.d-view{fill:var(--muted);font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.hero-meta dt:empty{display:none}
+.hero-meta,.dim-list{list-style:none}
+.hero-meta dd,.dim-list dd{margin:0}
+.dim-list{display:flex;flex-wrap:wrap}
+.dim-list>div{min-width:0}
+.num,.mono{unicode-bidi:isolate}
+[dir=rtl] .doc *,[dir=rtl].doc *{letter-spacing:0!important;text-transform:none!important}
+.pv-set{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start}
+.pv{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pv-clip{position:relative;overflow:hidden;width:calc(var(--w) * .56);height:calc(var(--h) * .56);box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 36px rgba(0,0,0,.18)}
+.pv-clip .pages{position:absolute;inset:0 auto auto 0;width:var(--w);transform:scale(.56);transform-origin:0 0}
+.pv-clip .sheet{box-shadow:none}
+.pv figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.pv figcaption span{color:#5f6368;font-weight:400}
+@media print{
+  body{background:none;padding:0;min-height:0}
+  .doc{width:auto}
+  .pages{display:block}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+
+.theme-clinic{--ink:#10333a;--paper:#ffffff;--accent:#0b7a75;--muted:#5f7a7d;--fill:#eaf5f3;--line:#d3e4e1;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans JP",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
+.theme-clinic .sheet{background:#fff;color:#10333a;font-family:var(--sans);font-weight:400}
+.theme-clinic .run-head{display:flex;align-items:center;gap:calc(var(--k)*5mm);padding:calc(var(--k)*9mm) calc(var(--k)*16mm) 0;font-size:.82em;color:var(--muted)}
+.theme-clinic .rh-co{font-weight:600;color:#0b7a75;display:flex;align-items:center;gap:.55em}
+.theme-clinic .rh-co::before{content:"";width:.85em;height:.85em;border-radius:50%;background:#0b7a75;box-shadow:inset 0 0 0 .22em #eaf5f3}
+.theme-clinic .rh-prod{flex:1;text-align:center;font-family:"Fraunces","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-size:1.05em;color:#10333a}
+.theme-clinic .rh-pn{font-size:.95em}
+.theme-clinic .rh-rev{white-space:nowrap}
+.theme-clinic .sheet-body{padding:calc(var(--k)*9mm) calc(var(--k)*16mm) calc(var(--k)*3mm)}
+.theme-clinic .hero-co{font-weight:600;font-size:.9em;color:#0b7a75;letter-spacing:.04em}
+.theme-clinic .hero-cat{display:inline-block;margin-top:.5em;background:#eaf5f3;color:#0b7a75;font-weight:500;font-size:.82em;padding:.28em .9em;border-radius:99px}
+.theme-clinic .hero-title{font-family:"Fraunces","Iowan Old Style",Georgia,"Noto Naskh Arabic","Noto Serif JP",serif;font-weight:500;font-size:3.1em;line-height:1.04;letter-spacing:-.015em;margin:.3em 0 .18em}
+.theme-clinic .hero-sub{font-size:1.28em;font-weight:300;line-height:1.38;color:#355b60;max-width:90%}
+.theme-clinic .hero-meta{display:flex;flex-wrap:wrap;gap:calc(var(--k)*2.4mm);margin-top:calc(var(--k)*6mm)}
+.theme-clinic .hero-meta>div{background:#eaf5f3;border-radius:calc(var(--k)*2.4mm);padding:.6em 1.1em .65em;min-width:calc(var(--k)*26mm)}
+.theme-clinic .hero-meta dt{font-size:.72em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#0b7a75}
+.theme-clinic .hero-meta dd{font-family:var(--mono);font-weight:500;font-size:1em;margin-top:.12em}
+.theme-clinic .m-status{background:#0b7a75!important;display:flex;align-items:center}
+.theme-clinic .m-status dd{color:#fff;font-family:var(--sans);font-weight:600;font-size:.9em;letter-spacing:.04em}
+.theme-clinic .sec-h{font-size:1.3em;font-weight:600;color:#10333a;align-items:center;gap:.65em;margin-bottom:.8em;letter-spacing:-.005em}
+.theme-clinic .sec-n{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:50%;background:#0b7a75;color:#fff;font-size:.68em;font-weight:600}
+.theme-clinic .desc{font-size:1.08em;line-height:1.58;font-weight:300;color:#26484d}
+.theme-clinic .features{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--k)*8mm);row-gap:.62em}
+.theme-clinic .features li{padding-inline-start:1.9em}
+.theme-clinic .features li::before{content:"";position:absolute;inset-inline-start:0;top:.12em;width:1.25em;height:1.25em;border-radius:50%;background:#eaf5f3}
+.theme-clinic .features li::after{content:"";position:absolute;inset-inline-start:.46em;top:.3em;width:.28em;height:.55em;border:solid #0b7a75;border-width:0 .14em .14em 0;transform:rotate(40deg)}
+.theme-clinic .tbl{border-collapse:separate;border-spacing:0;border:calc(var(--k)*0.25mm) solid #d3e4e1;border-radius:calc(var(--k)*2.4mm);overflow:hidden}
+.theme-clinic .tbl th,.theme-clinic .tbl td{padding:.42em .7em;border-bottom:calc(var(--k)*0.2mm) solid #e4efed;line-height:1.32}
+.theme-clinic .tbl thead th{background:#eaf5f3;color:#0b7a75;font-weight:600;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;padding:.62em .7em;border-bottom:calc(var(--k)*0.25mm) solid #d3e4e1}
+.theme-clinic .tbl tbody tr:last-child td,.theme-clinic .tbl tbody tr:last-child th{border-bottom:0}
+.theme-clinic .tbl .grp th{background:#f6fbfa;color:#0b7a75;font-weight:600;font-size:.92em;padding:.62em .7em .4em;border-bottom:calc(var(--k)*0.25mm) solid #d3e4e1}
+.theme-clinic .specs .c-p{font-weight:500}
+.theme-clinic .specs .num,.theme-clinic .mono{font-family:var(--mono);font-size:.92em}
+.theme-clinic .specs .c-u{font-family:var(--mono);font-size:.88em;color:var(--muted)}
+.theme-clinic .specs .c-c{color:var(--muted);font-size:.93em;font-weight:300}
+.theme-clinic .order .c-pn,.theme-clinic .revs .c-r{color:#0b7a75;font-weight:500}
+.theme-clinic .dims-fig{background:#f6fbfa;border-radius:calc(var(--k)*3mm);padding:calc(var(--k)*4mm) calc(var(--k)*5mm) calc(var(--k)*3mm)}
+.theme-clinic .dim-list{gap:calc(var(--k)*2.4mm);margin-top:calc(var(--k)*2mm)}
+.theme-clinic .dim-list>div{background:#fff;border-radius:calc(var(--k)*2.2mm);padding:.5em 1em .55em;flex:1 1 0}
+.theme-clinic .dim-list dt{font-size:.72em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#0b7a75}
+.theme-clinic .dim-list dd{font-family:var(--mono);font-weight:500}
+.theme-clinic .dim-note{margin-top:.7em;color:var(--muted);font-size:.9em}
+.theme-clinic .notice{font-size:.84em;line-height:1.5;color:#4a6b6f;background:#f6fbfa;border-radius:calc(var(--k)*2.4mm);padding:.9em 1.2em}
+.theme-clinic .run-foot{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--k)*5mm);padding:calc(var(--k)*3mm) calc(var(--k)*16mm) calc(var(--k)*9mm);font-size:.78em;color:var(--muted)}
+.theme-clinic .rf-doc{color:#10333a}
+.theme-clinic .rf-co{color:#0b7a75;font-weight:500}
+.theme-clinic .rf-page{background:#eaf5f3;color:#0b7a75;font-weight:500;padding:.25em .9em;border-radius:99px}
+.theme-clinic .rf-page b{font-family:var(--mono);font-weight:500}
+
+</style>
+</head>
+<body>
+<div class="doc theme-clinic" style="--w:210mm;--h:297mm;--k:1.0000">
+<div class="shell"><section class="sheet">
+<div class="run-head"><span class="rh-co" dir="auto">Brightcell Energy</span><span class="rh-prod" dir="auto">BrickCharge 20K</span><span class="rh-pn mono" dir="auto">BCE-PB20K-PD100</span><span class="rh-rev"><span dir="auto">Rev. B</span> <span class="mono" dir="auto">2026-02-09</span></span></div>
+<div class="sheet-body"></div>
+<div class="run-foot"><span class="rf-doc mono" dir="auto">SPEC-PB20K-B</span><span class="rf-co" dir="auto">Brightcell Energy</span><span class="rf-page">Page <b class="pg-x">1</b> of <b class="pg-y">1</b></span></div>
+</section></div>
+<main class="src"><header class="blk hero">
+<p class="hero-co" dir="auto">Brightcell Energy</p>
+<p class="hero-cat" dir="auto">Portable power</p>
+<h1 class="hero-title" dir="auto">BrickCharge 20K</h1>
+<p class="hero-sub" dir="auto">20 000 mAh power bank with a 100 W USB-C port, built for site work and long days away from a socket.</p>
+<dl class="hero-meta"><div class="m-pn"><dt>Part number</dt><dd dir="auto">BCE-PB20K-PD100</dd></div><div class="m-rev"><dt>Rev.</dt><dd dir="auto">B</dd></div><div class="m-date"><dt>Date</dt><dd dir="auto">2026-02-09</dd></div><div class="m-doc"><dt>Doc.</dt><dd dir="auto">SPEC-PB20K-B</dd></div><div class="m-status"><dt></dt><dd dir="auto">Released</dd></div></dl>
+</header>
+<section class="blk sec sec-desc"><h2 class="sec-h"><span class="sec-n">1</span><span class="sec-t" data-cont="continued">Description</span></h2><p class="desc" dir="auto">BrickCharge 20K stores 74 Wh and charges a laptop, a phone and a work light at the same time. The case has a rubber bumper and sealed ports. A small display shows the charge level and the power that flows through each port. The unit shuts itself off when it gets too hot or sees a fault.</p></section>
+<section class="blk sec sec-features"><h2 class="sec-h"><span class="sec-n">2</span><span class="sec-t" data-cont="continued">Features</span></h2><ul class="features" data-rows><li dir="auto">74 Wh battery, 20 000 mAh at 3.7 V</li><li dir="auto">100 W USB-C power delivery, in and out</li><li dir="auto">Two more ports: USB-C 30 W and USB-A 18 W</li><li dir="auto">Pass-through charging while it charges your devices</li><li dir="auto">Display for charge level and watts per port</li><li dir="auto">Rubber bumper and sealed port covers, rated IP54</li><li dir="auto">Protection against over-voltage, over-current and heat</li><li dir="auto">Carry-on friendly: under 100 Wh</li></ul></section>
+<section class="blk sec sec-specs"><h2 class="sec-h"><span class="sec-n">3</span><span class="sec-t" data-cont="continued">Key specifications</span></h2><table class="tbl specs"><thead><tr><th class="h-p" scope="col">Parameter</th><th class="h-n" scope="col">Min</th><th class="h-n" scope="col">Typ</th><th class="h-n" scope="col">Max</th><th class="h-u" scope="col">Unit</th><th class="h-c" scope="col">Conditions</th></tr></thead><tbody data-rows><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Battery</th></tr><tr><th scope="row" class="c-p" dir="auto">Rated capacity</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">20000</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">mAh</td><td class="c-c" dir="auto">3.7 V cell voltage</td></tr><tr><th scope="row" class="c-p" dir="auto">Rated energy</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">74</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">Wh</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Cell chemistry</th><td class="num c-n" dir="ltr"></td><td class="num c-n wrap" dir="ltr">Li-ion polymer</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr"></td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Cycle life</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">500</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">cycles</td><td class="c-c" dir="auto">To 80 % of rated capacity</td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">USB-C 1 (input and output)</th></tr><tr><th scope="row" class="c-p" dir="auto">Output voltage</th><td class="num c-n" dir="ltr"></td><td class="num c-n wrap" dir="ltr">5, 9, 12, 15, 20</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">V</td><td class="c-c" dir="auto">USB PD profiles</td></tr><tr><th scope="row" class="c-p" dir="auto">Output power</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">100</td><td class="c-u" dir="ltr">W</td><td class="c-c" dir="auto">20 V, 5 A, single port</td></tr><tr><th scope="row" class="c-p" dir="auto">Input power</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">65</td><td class="c-u" dir="ltr">W</td><td class="c-c" dir="auto">20 V, 3.25 A</td></tr><tr><th scope="row" class="c-p" dir="auto">Full recharge time</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">2.4</td><td class="num c-n" dir="ltr">3</td><td class="c-u" dir="ltr">h</td><td class="c-c" dir="auto">65 W charger, 25 °C</td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">USB-C 2 and USB-A</th></tr><tr><th scope="row" class="c-p" dir="auto">USB-C 2 output power</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">30</td><td class="c-u" dir="ltr">W</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">USB-A output voltage</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">5</td><td class="num c-n" dir="ltr">12</td><td class="c-u" dir="ltr">V</td><td class="c-c" dir="auto">Fast-charge profiles, up to 18 W</td></tr><tr><th scope="row" class="c-p" dir="auto">Total output, all ports</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">100</td><td class="c-u" dir="ltr">W</td><td class="c-c" dir="auto">Shared between ports</td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Performance</th></tr><tr><th scope="row" class="c-p" dir="auto">Conversion efficiency</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">92</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">%</td><td class="c-c" dir="auto">20 V output, 50 W load</td></tr><tr><th scope="row" class="c-p" dir="auto">Standby drain</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">15</td><td class="num c-n" dir="ltr">40</td><td class="c-u" dir="ltr">µA</td><td class="c-c" dir="auto">All ports off</td></tr><tr><th scope="row" class="c-p" dir="auto">Over-temperature trip</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">60</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto">Cell temperature</td></tr><tr class="grp"><th colspan="6" scope="colgroup" dir="auto">Environment</th></tr><tr><th scope="row" class="c-p" dir="auto">Discharge temperature</th><td class="num c-n" dir="ltr">−10</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">50</td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Charge temperature</th><td class="num c-n" dir="ltr">0</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">45</td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto"></td></tr><tr><th scope="row" class="c-p" dir="auto">Storage temperature</th><td class="num c-n" dir="ltr">−20</td><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">60</td><td class="c-u" dir="ltr">°C</td><td class="c-c" dir="auto">Below 85 %RH</td></tr><tr><th scope="row" class="c-p" dir="auto">Ingress protection</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">IP54</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr"></td><td class="c-c" dir="auto">Port covers closed</td></tr><tr><th scope="row" class="c-p" dir="auto">Drop test</th><td class="num c-n" dir="ltr"></td><td class="num c-n" dir="ltr">1.5</td><td class="num c-n" dir="ltr"></td><td class="c-u" dir="ltr">m</td><td class="c-c" dir="auto">Onto concrete, six faces</td></tr></tbody></table></section>
+<section class="blk sec sec-dims"><h2 class="sec-h"><span class="sec-n">4</span><span class="sec-t" data-cont="continued">Dimensions</span></h2><figure class="dims-fig"><svg class="dim-svg" viewBox="0 0 720 400" role="img" aria-label="152 × 74 × 28 mm" xmlns="http://www.w3.org/2000/svg"><title>152 × 74 × 28 mm</title><path class="d-proj" d="M133.3 106V142M529.7 106V142M532.7 145H568.7M532.7 338H568.7"/><rect class="d-body" x="133.3" y="145" width="396.4" height="193" rx="15.6"/><rect class="d-hid" x="138.3" y="150" width="386.4" height="183" rx="10.6"/><path class="d-ctr" d="M331.5 138V345M126.3 241.5H536.7"/><rect class="d-body" x="571.7" y="145" width="73" height="193" rx="15.6"/><rect class="d-hid" x="576.7" y="150" width="63" height="183" rx="10.6"/><path class="d-ctr" d="M608.2 138V345M564.7 241.5H651.7"/><rect class="d-body" x="133.3" y="30" width="396.4" height="73" rx="15.6"/><rect class="d-hid" x="138.3" y="35" width="386.4" height="63" rx="10.6"/><path class="d-ctr" d="M331.5 23V110M126.3 66.5H536.7"/><g class="d-dim"><path class="d-ext" d="M133.3 342V374M529.7 342V374"/><path class="d-line" d="M133.3 368H529.7"/><path class="d-arrow" d="M133.3 368L142.3 364.6L142.3 371.4Z"/><path class="d-arrow" d="M529.7 368L520.7 364.6L520.7 371.4Z"/><text class="d-txt" x="331.5" y="361" text-anchor="middle">152 mm</text></g><g class="d-dim"><path class="d-ext" d="M571.7 342V374M644.7 342V374"/><path class="d-line" d="M571.7 368H644.7"/><path class="d-arrow" d="M571.7 368L580.7 364.6L580.7 371.4Z"/><path class="d-arrow" d="M644.7 368L635.7 364.6L635.7 371.4Z"/><text class="d-txt" x="608.2" y="361" text-anchor="middle">28 mm</text></g><g class="d-dim"><path class="d-ext" d="M533.7 30H565.7M533.7 103H565.7"/><path class="d-line" d="M559.7 30V103"/><path class="d-arrow" d="M559.7 30L556.3 39L563.1 39Z"/><path class="d-arrow" d="M559.7 103L556.3 94L563.1 94Z"/><text class="d-txt" transform="translate(567.7 66.5) rotate(-90)" text-anchor="middle">28 mm</text></g><g class="d-dim"><path class="d-ext" d="M129.3 145H97.3M129.3 338H97.3"/><path class="d-line" d="M103.3 145V338"/><path class="d-arrow" d="M103.3 145L99.9 154L106.7 154Z"/><path class="d-arrow" d="M103.3 338L99.9 329L106.7 329Z"/><text class="d-txt" transform="translate(95.3 241.5) rotate(-90)" text-anchor="middle">74 mm</text></g><text class="d-view" x="133.3" y="136">Front</text><text class="d-view" x="571.7" y="136">Side</text><text class="d-view" x="133.3" y="21">Top</text></svg><dl class="dim-list"><div><dt>Width</dt><dd class="mono" dir="ltr">152 mm</dd></div><div><dt>Height</dt><dd class="mono" dir="ltr">74 mm</dd></div><div><dt>Depth</dt><dd class="mono" dir="ltr">28 mm</dd></div><div><dt>Weight</dt><dd class="mono" dir="auto">412 g</dd></div></dl><p class="dim-note" dir="auto">Rubber bumper included in all sizes.</p></figure></section>
+<section class="blk sec sec-order"><h2 class="sec-h"><span class="sec-n">5</span><span class="sec-t" data-cont="continued">Ordering information</span></h2><table class="tbl order"><thead><tr><th class="h-pn" scope="col">Part number</th><th class="h-d" scope="col">Description</th><th class="h-nt" scope="col">Notes</th></tr></thead><tbody data-rows><tr><td class="c-pn mono" dir="ltr">BCE-PB20K-PD100</td><td class="c-d" dir="auto">BrickCharge 20K, safety yellow</td><td class="c-nt" dir="auto">Cable included</td></tr><tr><td class="c-pn mono" dir="ltr">BCE-PB20K-PD100-BK</td><td class="c-d" dir="auto">BrickCharge 20K, graphite black</td><td class="c-nt" dir="auto">Cable included</td></tr><tr><td class="c-pn mono" dir="ltr">BCE-CAB-C2C-1M</td><td class="c-d" dir="auto">Spare USB-C cable, 100 W, 1 m</td><td class="c-nt" dir="auto">Pack of 2</td></tr></tbody></table></section>
+<section class="blk sec sec-revs"><h2 class="sec-h"><span class="sec-n">6</span><span class="sec-t" data-cont="continued">Revision history</span></h2><table class="tbl revs"><thead><tr><th class="h-r" scope="col">Rev.</th><th class="h-dt" scope="col">Date</th><th class="h-ch" scope="col">Changes</th></tr></thead><tbody data-rows><tr><td class="c-r mono" dir="auto">B</td><td class="c-dt mono" dir="ltr">2026-02-09</td><td class="c-ch" dir="auto">Raised the USB-C 1 output to 100 W. Added the IP54 rating.</td></tr><tr><td class="c-r mono" dir="auto">A</td><td class="c-dt mono" dir="ltr">2025-09-15</td><td class="c-ch" dir="auto">First release.</td></tr></tbody></table></section>
+<aside class="blk notice" dir="auto">Sample datasheet for a fictional product from a fictional company. All values are sample values.</aside></main>
+<div class="pages"></div>
+</div>
+<script>(function(){
+document.documentElement.classList.add('paged');
+function build(doc){
+  var src=doc.querySelector('.src'),shell=doc.querySelector('.shell'),out=doc.querySelector('.pages');
+  var blocks=[].slice.call(src.children).map(function(n){return n.cloneNode(true)});
+  out.textContent='';
+  var pages=[],body,overflow=false;
+  function over(){return body.scrollHeight>body.clientHeight+1}
+  function fresh(){var p=shell.firstElementChild.cloneNode(true);out.appendChild(p);pages.push(p);body=p.querySelector('.sheet-body')}
+  function place(blk){
+    body.appendChild(blk);
+    if(!over())return;
+    var only=body.children.length===1;
+    var host=blk.querySelector('[data-rows]');
+    var rows=host?[].slice.call(host.children):[];
+    if(host&&rows.length>1){
+      var rest=blk.cloneNode(true);var rh=rest.querySelector('[data-rows]');rh.textContent='';
+      var k=rows.length;
+      while(k>0){host.removeChild(rows[k-1]);k--;if(!over())break}
+      while(k>0&&rows[k-1].classList.contains('grp')){host.removeChild(rows[k-1]);k--}
+      if(k>=(only?1:2)){
+        for(var i=k;i<rows.length;i++)rh.appendChild(rows[i]);
+        rest.classList.add('cont');
+        fresh();place(rest);return;
+      }
+      rows.forEach(function(r){host.appendChild(r)});
+    }
+    if(!only){body.removeChild(blk);fresh();place(blk);return}
+    overflow=true;
+  }
+  fresh();
+  blocks.forEach(place);
+  var total=pages.length;
+  pages.forEach(function(p,i){
+    p.querySelector('.pg-x').textContent=String(i+1);
+    p.querySelector('.pg-y').textContent=String(total);
+  });
+  doc.setAttribute('data-pages',String(total));
+  return overflow;
+}
+function fit(){
+  var bad=false;
+  document.querySelectorAll('.doc').forEach(function(d){if(build(d))bad=true});
+  document.documentElement.setAttribute('data-fit',bad?'overflow':'ok');
+}
+fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+addEventListener('load',fit);addEventListener('beforeprint',fit);
+})();</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/datasheet-md/main/schema/datasheet-md.schema.json",
+  "title": "Product datasheet",
+  "description": "One product datasheet: a header, features, key specifications, a dimension drawing, ordering information and a revision history.",
+  "type": "object",
+  "required": ["company", "product", "partNumber", "revision", "date"],
+  "additionalProperties": false,
+  "$defs": {
+    "value": {
+      "description": "A spec value: a number, or text such as \"±2\" or \"Class II\".",
+      "oneOf": [{ "type": "number" }, { "type": "string", "minLength": 1, "maxLength": 24 }]
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "company": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The maker of the product." },
+    "product": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The product name." },
+    "partNumber": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The main part number." },
+    "revision": { "type": "string", "minLength": 1, "maxLength": 12, "description": "The document revision, such as \"C\" or \"2.1\"." },
+    "date": { "type": "string", "minLength": 1, "maxLength": 24, "description": "The revision date. Use 2026-03-14." },
+    "subtitle": { "type": "string", "maxLength": 160, "description": "One line that says what the product is." },
+    "category": { "type": "string", "maxLength": 40, "description": "A short label above the product name." },
+    "docNumber": { "type": "string", "maxLength": 40, "description": "The document number shown in the footer. Defaults to the part number." },
+    "status": { "type": "string", "maxLength": 30, "description": "A label such as \"Production data\" or \"Preliminary\"." },
+    "description": { "type": "string", "maxLength": 700, "description": "A short overview paragraph." },
+    "notice": { "type": "string", "maxLength": 500, "description": "A note at the end, such as a disclaimer." },
+    "features": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "type": "string", "minLength": 1, "maxLength": 140 },
+      "description": "Short feature bullets."
+    },
+    "specs": {
+      "type": "array",
+      "maxItems": 60,
+      "description": "The key specifications table. A row with only \"group\" starts a new group.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["group"],
+            "additionalProperties": false,
+            "properties": { "group": { "type": "string", "minLength": 1, "maxLength": 60 } }
+          },
+          {
+            "type": "object",
+            "required": ["parameter"],
+            "additionalProperties": false,
+            "properties": {
+              "parameter": { "type": "string", "minLength": 1, "maxLength": 80 },
+              "min": { "$ref": "#/$defs/value" },
+              "typ": { "$ref": "#/$defs/value" },
+              "max": { "$ref": "#/$defs/value" },
+              "unit": { "type": "string", "maxLength": 16, "description": "For example V, mA, °C, dB. Use \"\" for a value with no unit." },
+              "conditions": { "type": "string", "maxLength": 120 }
+            }
+          }
+        ]
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "description": "Sizes for the dimension drawing. A box needs depth too. A cylinder uses width as its diameter.",
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+        "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+        "depth": { "type": "number", "exclusiveMinimum": 0, "maximum": 100000 },
+        "unit": { "enum": ["mm", "cm", "m", "in", "µm", "ft"], "default": "mm" },
+        "shape": { "enum": ["box", "cylinder"], "default": "box" },
+        "radius": { "type": "number", "minimum": 0, "maximum": 100000, "description": "Corner radius, in the same unit." },
+        "weight": { "type": "string", "maxLength": 24, "description": "For example \"412 g\"." },
+        "note": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "ordering": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["partNumber", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "partNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "description": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "notes": { "type": "string", "maxLength": 80 }
+        }
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["revision", "date", "changes"],
+        "additionalProperties": false,
+        "properties": {
+          "revision": { "type": "string", "minLength": 1, "maxLength": 12 },
+          "date": { "type": "string", "minLength": 1, "maxLength": 24 },
+          "changes": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      }
+    },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Replace any fixed word on the page, to write the datasheet in another language.",
+      "properties": {
+        "description": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "features": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "specs": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dimensions": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ordering": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "revisions": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "parameter": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "min": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "typ": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "max": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "conditions": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "partNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "orderDescription": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "notes": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "revision": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "changes": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "page": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "of": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "width": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "height": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "depth": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "diameter": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "weight": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "front": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "side": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "top": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "continued": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "document": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "theme": { "enum": ["silicon", "hazard", "clinic", "trail", "studio"], "default": "silicon" },
+    "paper": { "enum": ["a4", "letter"], "default": "a4" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    }
+  }
+}

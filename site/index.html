@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet · Turn a short JSON file into a product datasheet engineers actually read.</title>
+<meta name="description" content="Turn a short JSON file into a product datasheet engineers actually read. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/datasheet-md/">
+<meta name="theme-color" content="#f3f5f7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datasheet">
+<meta property="og:description" content="Turn a short JSON file into a product datasheet engineers actually read.">
+<meta property="og:url" content="https://isatimur.github.io/datasheet-md/">
+<meta property="og:image" content="https://isatimur.github.io/datasheet-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Datasheet: three rendered datasheet pages in three themes, beside the line: Turn a short JSON file into a product datasheet engineers actually read.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="datasheet-md home">datasheet-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/datasheet-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source agent skill · DS-0001 · Rev A</p>
+        <h1>Turn a short JSON file into a product datasheet engineers actually read.</h1>
+        <p class="lede">Tell your coding agent about the product. It writes a small JSON file, checks the numbers, and renders a multi-page datasheet with a spec table, a dimension drawing and a footer that counts the pages.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/sensor-module-silicon.html">Open a real datasheet</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/datasheet-md help</code></p>
+      </div>
+      <div class="hero-art">
+        <a class="sheet sheet-a" href="examples/power-bank-hazard.html"><img src="shots/hazard.jpg" width="1112" height="1572" alt="Page one of a power bank datasheet in the hazard theme: black and yellow, stripe rule, heavy condensed product name"></a>
+        <a class="sheet sheet-b" href="examples/studio-monitor-studio.html"><img src="shots/studio.jpg" width="1112" height="1572" alt="Page one of a studio monitor datasheet in the studio theme: near-black page, gold hairlines, light serif name"></a>
+        <a class="sheet sheet-c" href="examples/sensor-module-silicon.html"><img src="shots/silicon.jpg" width="1112" height="1572" alt="Page one of a sensor module datasheet in the silicon theme: navy rules, part number table, numbered sections"></a>
+        <span class="dim-h" aria-hidden="true">210 mm</span>
+        <span class="dim-v" aria-hidden="true">297 mm</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="block block-grid">
+      <div><dt>Pages</dt><dd>A4 and US Letter, with a repeating header and footer</dd></div>
+      <div><dt>Checks</dt><dd>Warns when min is above max or a unit looks wrong</dd></div>
+      <div><dt>Themes</dt><dd>Five, each with its own type and layout</dd></div>
+      <div><dt>Install</dt><dd>One Node script. No dependencies.</dd></div>
+    </dl>
+  </div>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">01</span><h2 id="how-title">How it works</h2><span class="sec-rule" aria-hidden="true"></span></div>
+      <ol class="steps">
+        <li>
+          <h3>Describe</h3>
+          <p>Give your agent the product and the numbers you have. It asks for the rest and never invents a spec.</p>
+<pre><span class="c">// sensor.json</span>
+{
+  <span class="k">"company"</span>: "Northgate Microsystems",
+  <span class="k">"product"</span>: "NG-TH300",
+  <span class="k">"partNumber"</span>: "NGM-TH300-I2C",
+  <span class="k">"specs"</span>: [
+    { <span class="k">"parameter"</span>: "Supply voltage",
+      <span class="k">"min"</span>: 1.8, <span class="k">"typ"</span>: 3.3,
+      <span class="k">"max"</span>: 3.6, <span class="k">"unit"</span>: "V" }
+  ]
+}</pre>
+        </li>
+        <li>
+          <h3>Check</h3>
+          <p>The engine reads every row. It warns about a minimum above a maximum, a typical value outside its range, and a unit it does not know.</p>
+<pre>$ datasheet-md validate sensor.json
+<span class="w">warning: specs[0] "Supply voltage": min 3.6 is larger than max 1.8</span>
+<span class="w">warning: specs[1] "Standby current": unit "uA" is not one I know; did you mean "µA"?</span>
+<span class="o">ok: sensor.json is valid (2 spec rows)</span></pre>
+        </li>
+        <li>
+          <h3>Render</h3>
+          <p>One HTML file. A small script cuts it into pages, repeats the header and footer, and numbers every page. Open it, print it, or save it as PDF.</p>
+<pre>$ datasheet-md render sensor.json \
+    --theme silicon --paper a4
+<span class="o">wrote sensor.html: theme silicon, paper A4</span></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">02</span><h2 id="themes-title">Five themes</h2><span class="sec-rule" aria-hidden="true"></span></div>
+      <p class="section-lede">Every image is page one of a real render. Open one to read the whole datasheet.</p>
+      <div class="themes">
+        <figure>
+          <a class="shot" href="examples/sensor-module-silicon.html"><img src="shots/silicon.jpg" width="1112" height="1572" loading="lazy" alt="Silicon theme: navy rules, condensed headings, monospaced values and a part number table"></a>
+          <figcaption><b>silicon</b>Semiconductor classic. Navy rules and numbered sections.<i>Sensor module</i></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/power-bank-hazard.html"><img src="shots/hazard.jpg" width="1112" height="1572" loading="lazy" alt="Hazard theme: black and yellow, a stripe rule and shouting condensed capitals"></a>
+          <figcaption><b>hazard</b>Industrial yellow and black, for the shop floor.<i>Power bank</i></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/espresso-grinder-clinic.html"><img src="shots/clinic.jpg" width="1112" height="1572" loading="lazy" alt="Clinic theme: teal on white, a soft serif product name, pill labels and tinted panels"></a>
+          <figcaption><b>clinic</b>Medical clean. Teal, white and plenty of air.<i>Espresso grinder</i></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/hiking-lamp-trail.html"><img src="shots/trail.jpg" width="1112" height="1572" loading="lazy" alt="Trail theme: khaki paper, forest green bars, safety orange and contour lines"></a>
+          <figcaption><b>trail</b>Outdoor gear. Khaki, forest green and safety orange.<i>Hiking lamp</i></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/studio-monitor-studio.html"><img src="shots/studio.jpg" width="1112" height="1572" loading="lazy" alt="Studio theme: a near-black page with gold hairlines and a light serif product name"></a>
+          <figcaption><b>studio</b>Hi-fi luxe. Black, gold and a light serif.<i>Studio monitor</i></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="draw-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">03</span><h2 id="draw-title">Drawn from three numbers</h2><span class="sec-rule" aria-hidden="true"></span></div>
+      <div class="drawing">
+        <figure><img src="shots/dims.jpg" width="963" height="655" loading="lazy" alt="A dimension drawing of a sensor module: front, top and side views to scale, with dimension lines labelled 28 mm, 9 mm and 18 mm"></figure>
+        <div>
+          <p>Give a width, a height and a depth. The engine draws the front, top and side views to scale and adds the dimension lines.</p>
+          <p>A cylinder takes a diameter and a height. Set a corner radius for rounded cases. Every theme restyles the drawing, so it always matches the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">04</span><h2 id="install-title">Install</h2><span class="sec-rule" aria-hidden="true"></span></div>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre>/plugin marketplace add isatimur/datasheet-md
+/plugin install datasheet-md@datasheet-md</pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre>npx skills add isatimur/datasheet-md</pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre>npx github:isatimur/datasheet-md render sensor.json --out sensor.html</pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. PDF export uses Playwright when you have it.</p>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">05</span><h2 id="examples-title">Examples</h2><span class="sec-rule" aria-hidden="true"></span></div>
+      <p class="section-lede">Five fictional products from fictional companies. The numbers are sample values.</p>
+      <ul class="examples">
+        <li><b>NG-TH300 sensor module<span class="pn">NGM-TH300-I2C</span></b><span>Temperature and humidity module with an I²C interface.</span><span class="links"><a href="examples/sensor-module-silicon.html">Datasheet</a><a href="https://github.com/isatimur/datasheet-md/blob/main/examples/sensor-module.json">JSON</a></span></li>
+        <li><b>BrickCharge 20K power bank<span class="pn">BCE-PB20K-PD100</span></b><span>20 000 mAh pack with a 100 W USB-C port.</span><span class="links"><a href="examples/power-bank-hazard.html">Datasheet</a><a href="https://github.com/isatimur/datasheet-md/blob/main/examples/power-bank.json">JSON</a></span></li>
+        <li><b>Atlas 64 burr grinder<span class="pn">ACM-G64-EU</span></b><span>Quiet flat-burr espresso grinder with a timed dose.</span><span class="links"><a href="examples/espresso-grinder-clinic.html">Datasheet</a><a href="https://github.com/isatimur/datasheet-md/blob/main/examples/espresso-grinder.json">JSON</a></span></li>
+        <li><b>Summit Lantern 400<span class="pn">CW-LT400-OL</span></b><span>Rechargeable camp lantern, a cylinder in the drawing.</span><span class="links"><a href="examples/hiking-lamp-trail.html">Datasheet</a><a href="https://github.com/isatimur/datasheet-md/blob/main/examples/hiking-lamp.json">JSON</a></span></li>
+        <li><b>Meridian M8 studio monitor<span class="pn">AA-M8-WLN</span></b><span>Powered two-way monitor with a walnut cabinet.</span><span class="links"><a href="examples/studio-monitor-studio.html">Datasheet</a><a href="https://github.com/isatimur/datasheet-md/blob/main/examples/studio-monitor.json">JSON</a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">datasheet-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/datasheet-md">Source on GitHub</a>.</p>
+    <h2>More agent skills</h2>
+    <p><a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

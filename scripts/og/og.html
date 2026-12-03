@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datasheet social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    position: relative; color: #0e1726; background-color: #f3f5f7;
+    font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-image: linear-gradient(rgba(14,23,38,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(14,23,38,.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .frame { position: absolute; inset: 22px; border: 3px solid #0e1726; }
+  .copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .name { font: 500 24px/1 "Martian Mono", ui-monospace, Menlo, monospace; display: flex; align-items: center; gap: 14px; }
+  .name::before { content: ""; width: 22px; height: 22px; background: #d8391a; }
+  h1 { font-family: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif; font-weight: 800; font-size: 112px; line-height: .94; letter-spacing: -.04em; }
+  p { font-size: 31px; line-height: 1.3; color: #4d5b6e; max-width: 560px; }
+  .tags { font: 500 17px/1 "Martian Mono", ui-monospace, Menlo, monospace; display: flex; gap: 14px; margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .tags span { border: 2px solid #0e1726; padding: 10px 13px; background: #fff; }
+  .sheet { position: absolute; width: 300px; height: 430px; overflow: hidden; background: #fff; box-shadow: 0 2px 4px rgba(14,23,38,.14), 0 26px 52px rgba(14,23,38,.26); }
+  .sheet img { width: 100%; display: block; }
+  .s1 { left: 668px; top: 118px; transform: rotate(-6deg); }
+  .s2 { left: 930px; top: 44px; transform: rotate(5deg); }
+  .s3 { left: 800px; top: 150px; transform: rotate(-.5deg); z-index: 2; }
+  .dim { position: absolute; left: 800px; width: 300px; top: 596px; border-top: 2px solid #d8391a; text-align: center; font: 500 14px/1 "Martian Mono", ui-monospace, monospace; color: #d8391a; padding-top: 8px; z-index: 3; }
+  .dim::before, .dim::after { content: ""; position: absolute; top: -8px; height: 14px; border-left: 2px solid #d8391a; }
+  .dim::before { left: 0; } .dim::after { right: 0; }
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+  <div class="copy">
+    <div class="name">datasheet-md</div>
+    <h1>Datasheet</h1>
+    <p>Turn a short JSON file into a product datasheet engineers actually read.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <div class="sheet s1"><img src="../../site/shots/hazard.jpg" alt=""></div>
+  <div class="sheet s2"><img src="../../site/shots/studio.jpg" alt=""></div>
+  <div class="sheet s3"><img src="../../site/shots/silicon.jpg" alt=""></div>
+  <div class="dim">210 mm</div>
+</body>
+</html>

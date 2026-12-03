@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/datasheet-md/main/schema/datasheet-md.schema.json",
+  "company": "Brightcell Energy",
+  "category": "Portable power",
+  "product": "BrickCharge 20K",
+  "subtitle": "20 000 mAh power bank with a 100 W USB-C port, built for site work and long days away from a socket.",
+  "partNumber": "BCE-PB20K-PD100",
+  "revision": "B",
+  "date": "2026-02-09",
+  "docNumber": "SPEC-PB20K-B",
+  "status": "Released",
+  "description": "BrickCharge 20K stores 74 Wh and charges a laptop, a phone and a work light at the same time. The case has a rubber bumper and sealed ports. A small display shows the charge level and the power that flows through each port. The unit shuts itself off when it gets too hot or sees a fault.",
+  "features": [
+    "74 Wh battery, 20 000 mAh at 3.7 V",
+    "100 W USB-C power delivery, in and out",
+    "Two more ports: USB-C 30 W and USB-A 18 W",
+    "Pass-through charging while it charges your devices",
+    "Display for charge level and watts per port",
+    "Rubber bumper and sealed port covers, rated IP54",
+    "Protection against over-voltage, over-current and heat",
+    "Carry-on friendly: under 100 Wh"
+  ],
+  "specs": [
+    { "group": "Battery" },
+    { "parameter": "Rated capacity", "typ": 20000, "unit": "mAh", "conditions": "3.7 V cell voltage" },
+    { "parameter": "Rated energy", "typ": 74, "unit": "Wh" },
+    { "parameter": "Cell chemistry", "typ": "Li-ion polymer", "unit": "" },
+    { "parameter": "Cycle life", "typ": 500, "unit": "cycles", "conditions": "To 80 % of rated capacity" },
+    { "group": "USB-C 1 (input and output)" },
+    { "parameter": "Output voltage", "typ": "5, 9, 12, 15, 20", "unit": "V", "conditions": "USB PD profiles" },
+    { "parameter": "Output power", "max": 100, "unit": "W", "conditions": "20 V, 5 A, single port" },
+    { "parameter": "Input power", "max": 65, "unit": "W", "conditions": "20 V, 3.25 A" },
+    { "parameter": "Full recharge time", "typ": 2.4, "max": 3, "unit": "h", "conditions": "65 W charger, 25 °C" },
+    { "group": "USB-C 2 and USB-A" },
+    { "parameter": "USB-C 2 output power", "max": 30, "unit": "W" },
+    { "parameter": "USB-A output voltage", "typ": 5, "max": 12, "unit": "V", "conditions": "Fast-charge profiles, up to 18 W" },
+    { "parameter": "Total output, all ports", "max": 100, "unit": "W", "conditions": "Shared between ports" },
+    { "group": "Performance" },
+    { "parameter": "Conversion efficiency", "typ": 92, "unit": "%", "conditions": "20 V output, 50 W load" },
+    { "parameter": "Standby drain", "typ": 15, "max": 40, "unit": "µA", "conditions": "All ports off" },
+    { "parameter": "Over-temperature trip", "typ": 60, "unit": "°C", "conditions": "Cell temperature" },
+    { "group": "Environment" },
+    { "parameter": "Discharge temperature", "min": -10, "max": 50, "unit": "°C" },
+    { "parameter": "Charge temperature", "min": 0, "max": 45, "unit": "°C" },
+    { "parameter": "Storage temperature", "min": -20, "max": 60, "unit": "°C", "conditions": "Below 85 %RH" },
+    { "parameter": "Ingress protection", "typ": "IP54", "unit": "", "conditions": "Port covers closed" },
+    { "parameter": "Drop test", "typ": 1.5, "unit": "m", "conditions": "Onto concrete, six faces" }
+  ],
+  "dimensions": {
+    "width": 152,
+    "height": 74,
+    "depth": 28,
+    "unit": "mm",
+    "radius": 6,
+    "weight": "412 g",
+    "note": "Rubber bumper included in all sizes."
+  },
+  "ordering": [
+    { "partNumber": "BCE-PB20K-PD100", "description": "BrickCharge 20K, safety yellow", "notes": "Cable included" },
+    { "partNumber": "BCE-PB20K-PD100-BK", "description": "BrickCharge 20K, graphite black", "notes": "Cable included" },
+    { "partNumber": "BCE-CAB-C2C-1M", "description": "Spare USB-C cable, 100 W, 1 m", "notes": "Pack of 2" }
+  ],
+  "revisions": [
+    { "revision": "B", "date": "2026-02-09", "changes": "Raised the USB-C 1 output to 100 W. Added the IP54 rating." },
+    { "revision": "A", "date": "2025-09-15", "changes": "First release." }
+  ],
+  "notice": "Sample datasheet for a fictional product from a fictional company. All values are sample values.",
+  "theme": "hazard",
+  "paper": "a4",
+  "lang": "en"
+}

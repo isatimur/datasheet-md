@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Datasheet",
+      "description": "Turn a short JSON file into a product datasheet engineers actually read.",
+      "skills": ["datasheet-md"]
+    }
+  ]
+}

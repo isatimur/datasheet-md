@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/datasheet-md/main/schema/datasheet-md.schema.json",
+  "company": "Aurelian Acoustics",
+  "category": "Studio reference",
+  "product": "Meridian M8",
+  "subtitle": "A powered two-way studio monitor with an eight-inch woofer and a hand-finished walnut cabinet.",
+  "partNumber": "AA-M8-WLN",
+  "revision": "B",
+  "date": "2026-05-18",
+  "docNumber": "AA-DS-M8-B",
+  "status": "Production",
+  "description": "The Meridian M8 is made for mixing and mastering rooms. Two Class-D amplifiers drive the eight-inch woofer and the one-inch silk dome, and a steep crossover keeps the two drivers apart. A rear panel gives you balanced inputs and three room controls. The walnut cabinet is braced and damped to stay silent.",
+  "features": [
+    "Eight-inch woven woofer, one-inch silk dome tweeter",
+    "Bi-amplified: 120 W for the woofer, 60 W for the tweeter",
+    "Response from 38 Hz to 32 kHz within ±3 dB",
+    "Balanced XLR and TRS inputs",
+    "Three room controls: low shelf, high shelf and low cut",
+    "Braced walnut veneer cabinet, 22 mm walls",
+    "Peak output of 112 dB SPL per pair at one metre",
+    "Auto standby after 30 minutes of silence"
+  ],
+  "specs": [
+    { "group": "Acoustic" },
+    { "parameter": "Frequency response", "min": 38, "max": 32000, "unit": "Hz", "conditions": "±3 dB, on axis, anechoic" },
+    { "parameter": "Maximum SPL", "typ": 112, "unit": "dB SPL", "conditions": "Peak, per pair, at 1 m" },
+    { "parameter": "Crossover frequency", "typ": 2200, "unit": "Hz", "conditions": "Linkwitz-Riley, 24 dB/oct" },
+    { "parameter": "Low-frequency driver", "typ": 8, "unit": "in", "conditions": "Woven fibre cone" },
+    { "parameter": "High-frequency driver", "typ": 1, "unit": "in", "conditions": "Silk dome, waveguide" },
+    { "group": "Amplifier" },
+    { "parameter": "Woofer amplifier", "typ": 120, "unit": "W", "conditions": "Class D, continuous" },
+    { "parameter": "Tweeter amplifier", "typ": 60, "unit": "W", "conditions": "Class D, continuous" },
+    { "parameter": "Distortion, THD+N", "typ": 0.01, "max": 0.03, "unit": "%", "conditions": "1 kHz, 90 dB SPL at 1 m" },
+    { "parameter": "Signal-to-noise ratio", "typ": 108, "min": 104, "unit": "dB", "conditions": "A-weighted, input shorted" },
+    { "group": "Inputs" },
+    { "parameter": "Input impedance", "typ": 20, "unit": "kΩ", "conditions": "Balanced" },
+    { "parameter": "Maximum input level", "typ": 24, "unit": "dBu", "conditions": "Sensitivity set to +4 dBu" },
+    { "parameter": "Input sensitivity", "min": -10, "max": 4, "unit": "dBu", "conditions": "Switchable" },
+    { "group": "Room controls" },
+    { "parameter": "Low shelf", "min": -3, "max": 3, "unit": "dB", "conditions": "At 100 Hz" },
+    { "parameter": "High shelf", "min": -2, "max": 2, "unit": "dB", "conditions": "At 8 kHz" },
+    { "parameter": "Low cut", "typ": 80, "unit": "Hz", "conditions": "Switch, 12 dB/oct" },
+    { "group": "Power" },
+    { "parameter": "Mains voltage", "min": 100, "max": 240, "unit": "V", "conditions": "50 Hz or 60 Hz" },
+    { "parameter": "Idle power", "typ": 14, "max": 18, "unit": "W" },
+    { "parameter": "Standby power", "typ": 0.5, "unit": "W" }
+  ],
+  "dimensions": {
+    "width": 280,
+    "height": 420,
+    "depth": 330,
+    "unit": "mm",
+    "radius": 10,
+    "weight": "14.8 kg",
+    "note": "Rear panel needs 80 mm of free space for the connectors."
+  },
+  "ordering": [
+    { "partNumber": "AA-M8-WLN", "description": "Meridian M8, walnut, single", "notes": "Sold singly" },
+    { "partNumber": "AA-M8-WLN-P", "description": "Meridian M8, walnut, matched pair", "notes": "Serial numbers in sequence" },
+    { "partNumber": "AA-M8-BLK", "description": "Meridian M8, black ash, single", "notes": "Sold singly" },
+    { "partNumber": "AA-STD-M8", "description": "Floor stand for M8, 600 mm", "notes": "Pair" }
+  ],
+  "revisions": [
+    { "revision": "B", "date": "2026-05-18", "changes": "New crossover. Distortion limit tightened to 0.03 %." },
+    { "revision": "A", "date": "2025-12-10", "changes": "First release." }
+  ],
+  "notice": "Sample datasheet for a fictional product from a fictional company. All values are sample values.",
+  "theme": "studio",
+  "paper": "a4",
+  "lang": "en"
+}

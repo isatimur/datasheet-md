@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "datasheet-md",
+  "displayName": "Datasheet",
+  "version": "0.1.0",
+  "description": "Turn a short JSON file into a product datasheet engineers actually read. A multi-page, print-ready HTML file with five themes. Install: /plugin marketplace add isatimur/datasheet-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/datasheet-md/",
+  "repository": "https://github.com/isatimur/datasheet-md",
+  "license": "MIT",
+  "keywords": ["datasheet", "spec-sheet", "engineering", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

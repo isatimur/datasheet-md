@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>datasheet-md</title>
+  <rect x="9" y="4" width="46" height="56" rx="3" fill="#ffffff" stroke="#0e1726" stroke-width="4"/>
+  <rect x="9" y="4" width="46" height="14" rx="3" fill="#0e1726"/>
+  <rect x="16" y="9" width="14" height="4" fill="#d8391a"/>
+  <path d="M16 27h32M16 34h32M16 41h32" stroke="#0e1726" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 51h32M16 47v8M48 47v8" stroke="#d8391a" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
